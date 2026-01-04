@@ -1,0 +1,50 @@
+{% include "header.html" %}
+
+<!-- Page Header-->
+<header class="masthead" style="background-image: url('{{ post.image_url }}')">
+    <div class="container position-relative px-4 px-lg-5">
+        <div class="row gx-4 gx-lg-5 justify-content-center">
+            <div class="col-md-10 col-lg-8 col-xl-7">
+                <div class="post-heading">
+                    <h1>{{ post.title }}</h1>
+                    <h2 class="subheading">{{ post.subtitle }}</h2>
+                    <span class="meta">Posted by
+                        <a href="#">{{ post.author }}</a>
+                        on {{ post.date }}
+                        <span class="badge bg-light text-dark ms-2">{{ post.topic }}</span>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Post Content-->
+<article class="mb-4">
+    <div class="container px-4 px-lg-5">
+        <div class="row gx-4 gx-lg-5 justify-content-center">
+            <div class="col-md-10 col-lg-8 col-xl-7">
+                {% for paragraph in post.body.split('\n\n') %}
+                <p>{{ paragraph }}</p>
+                {% endfor %}
+                
+                {% if post.external_url %}
+                <div class="my-4 p-3 bg-light rounded">
+                    <p class="mb-2"><strong>This article is from Dev.to</strong></p>
+                    <a href="{{ post.external_url }}" target="_blank" class="btn btn-success">
+                        <i class="fas fa-external-link-alt"></i> Read Full Article on Dev.to
+                    </a>
+                </div>
+                {% endif %}
+                
+                <hr class="my-4">
+                <div class="d-flex justify-content-between">
+                    <a href="{{ url_for('get_all_posts') }}" class="btn btn-outline-primary">&larr; Back to Posts</a>
+                    <a href="{{ url_for('get_all_posts', topic=post.topic) }}" class="btn btn-outline-secondary">More {{ post.topic }} Posts</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</article>
+
+{% include "footer.html" %}

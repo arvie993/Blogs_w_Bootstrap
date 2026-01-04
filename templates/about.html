@@ -1,0 +1,61 @@
+{% include "header.html" %}
+
+<!-- Page Header-->
+<header
+  class="masthead"
+  style="background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80')"
+>
+  <div class="container position-relative px-4 px-lg-5">
+    <div class="row gx-4 gx-lg-5 justify-content-center">
+      <div class="col-md-10 col-lg-8 col-xl-7">
+        <div class="page-heading">
+          <h1>About Me</h1>
+          <span class="subheading">Developer, Cloud Architect & Tech Enthusiast</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+<!-- Main Content-->
+<main class="mb-4">
+  <div class="container px-4 px-lg-5">
+    <div class="row gx-4 gx-lg-5 justify-content-center">
+      <div class="col-md-10 col-lg-8 col-xl-7">
+        <h2 class="mb-4">Hi, I'm Aravind Sridharan! 👋</h2>
+        <p>
+          I'm a passionate software developer and cloud architect based in the tech world. 
+          With years of experience building scalable applications on Microsoft Azure, I love 
+          exploring the intersection of cloud computing, artificial intelligence, and modern 
+          software development practices.
+        </p>
+        <p>
+          My expertise spans across:
+        </p>
+        <ul>
+          <li><strong>Azure Cloud Services</strong> - Cosmos DB, Azure Functions, AKS, and more</li>
+          <li><strong>AI & Machine Learning</strong> - Building intelligent agents and RAG applications</li>
+          <li><strong>Python Development</strong> - Flask, FastAPI, and data engineering</li>
+          <li><strong>DevOps & CI/CD</strong> - Kubernetes, GitHub Actions, and infrastructure as code</li>
+        </ul>
+        <p>
+          When I'm not coding, you'll find me writing about technology, contributing to open-source 
+          projects, or exploring the latest advancements in AI. I believe in continuous learning and 
+          sharing knowledge with the developer community.
+        </p>
+        <p>
+          This blog is my space to share insights, tutorials, and thoughts on the technologies I work 
+          with daily. Whether you're a beginner or an experienced developer, I hope you find something 
+          valuable here!
+        </p>
+        <h3 class="mt-5 mb-3">Let's Connect!</h3>
+        <p>
+          Feel free to reach out through the <a href="{{ url_for('contact') }}">contact page</a> or 
+          connect with me on social media. I'm always happy to discuss technology, collaborate on 
+          projects, or just have a good tech conversation!
+        </p>
+      </div>
+    </div>
+  </div>
+</main>
+
+{% include "footer.html" %}
