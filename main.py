@@ -11,7 +11,10 @@ TOPIC_TAGS = {
     "Python": "python",
     "DevOps": "devops",
     "JavaScript": "javascript",
-    "Cloud": "cloud"
+    "Cloud": "cloud",
+    "Travel": "travel",
+    "Lifestyle": "lifestyle",
+    "Productivity": "productivity"
 }
 
 # Default images for topics
@@ -22,6 +25,9 @@ TOPIC_IMAGES = {
     "DevOps": "/static/assets/img/post-bg.jpg",
     "JavaScript": "/static/assets/img/post-bg.jpg",
     "Cloud": "/static/assets/img/post-bg.jpg",
+    "Travel": "/static/assets/img/post-bg.jpg",
+    "Lifestyle": "/static/assets/img/post-bg.jpg",
+    "Productivity": "/static/assets/img/post-bg.jpg",
     "default": "/static/assets/img/post-bg.jpg"
 }
 
@@ -38,6 +44,12 @@ def get_topic_from_tags(tags):
         return "Cloud"
     if "docker" in tags or "kubernetes" in tags or "cicd" in tags:
         return "DevOps"
+    if "travel" in tags or "vacation" in tags or "adventure" in tags:
+        return "Travel"
+    if "lifestyle" in tags or "life" in tags or "health" in tags or "fitness" in tags or "wellness" in tags:
+        return "Lifestyle"
+    if "productivity" in tags or "career" in tags or "tips" in tags or "motivation" in tags:
+        return "Productivity"
     return "Python"  # Default topic
 
 def fetch_posts_from_api():
@@ -45,7 +57,7 @@ def fetch_posts_from_api():
     try:
         # Fetch top articles from multiple tags
         all_articles = []
-        tags_to_fetch = ["python", "azure", "machinelearning", "devops", "javascript"]
+        tags_to_fetch = ["python", "azure", "machinelearning", "devops", "javascript", "travel", "lifestyle", "productivity"]
         
         for tag in tags_to_fetch:
             response = requests.get(
@@ -55,11 +67,13 @@ def fetch_posts_from_api():
             if response.status_code == 200:
                 all_articles.extend(response.json())
         
-        # Remove duplicates based on id
+        # Remove duplicates based on id and filter non-English posts
         seen_ids = set()
         unique_articles = []
         for article in all_articles:
-            if article["id"] not in seen_ids:
+            # Only include English posts (language is None or empty for English on Dev.to)
+            lang = article.get("language", "en") or "en"
+            if article["id"] not in seen_ids and lang.lower() in ["en", "english", ""]:
                 seen_ids.add(article["id"])
                 unique_articles.append(article)
         
@@ -338,6 +352,188 @@ Microsoft's managed Kubernetes offering handles control plane management, upgrad
 - Set up horizontal pod autoscaling
 - Use namespaces for environment separation""",
         "image_url": "https://images.unsplash.com/photo-1605745341112-85968b19335b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+    },
+    {
+        "id": 9,
+        "title": "Remote Work Travel Guide 2026",
+        "subtitle": "Best destinations for digital nomads and remote developers",
+        "author": "Arjun Sridharan",
+        "date": "January 2, 2026",
+        "topic": "Travel",
+        "body": """Working remotely has opened up incredible opportunities to explore the world while maintaining your career. Here are the top destinations for 2026.
+
+**Top Digital Nomad Destinations**:
+
+1. **Lisbon, Portugal**
+   - Excellent co-working spaces
+   - Affordable cost of living
+   - Great weather year-round
+   - Strong tech community
+
+2. **Bali, Indonesia**
+   - Inspiring natural beauty
+   - Low cost of living
+   - Vibrant nomad community
+   - Fast internet in major hubs
+
+3. **Mexico City, Mexico**
+   - Rich culture and cuisine
+   - Affordable lifestyle
+   - Overlap with US time zones
+   - Growing startup ecosystem
+
+4. **Barcelona, Spain**
+   - World-class architecture
+   - Beach and city lifestyle
+   - Strong expat community
+   - Excellent food scene
+
+**Tips for Working While Traveling**:
+- Always have a backup internet solution (mobile hotspot)
+- Respect time zone differences for meetings
+- Find accommodations with dedicated workspaces
+- Join local co-working spaces to network
+- Take advantage of shoulder seasons for better rates""",
+        "image_url": "https://images.unsplash.com/photo-1488085061387-422e29b40080?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+    },
+    {
+        "id": 10,
+        "title": "Work-Life Balance for Developers",
+        "subtitle": "Avoiding burnout while staying productive in tech",
+        "author": "Arjun Sridharan",
+        "date": "December 30, 2025",
+        "topic": "Lifestyle",
+        "body": """Burnout is real in the tech industry. Here's how to maintain a healthy work-life balance while excelling in your development career.
+
+**Recognizing Burnout Signs**:
+- Constant fatigue despite adequate sleep
+- Decreased motivation and creativity
+- Cynicism about work and projects
+- Difficulty concentrating
+- Physical symptoms like headaches
+
+**Prevention Strategies**:
+
+1. **Set Clear Boundaries**
+   - Define working hours and stick to them
+   - Turn off notifications after hours
+   - Create a dedicated workspace
+
+2. **Prioritize Physical Health**
+   - Regular exercise (even 20-minute walks help)
+   - Ergonomic workspace setup
+   - Take regular breaks (Pomodoro technique)
+   - Stay hydrated and eat well
+
+3. **Mental Wellness**
+   - Practice mindfulness or meditation
+   - Pursue hobbies outside of coding
+   - Maintain social connections
+   - Take real vacations (no laptop!)
+
+4. **Career Sustainability**
+   - Learn to say no to extra commitments
+   - Delegate when possible
+   - Focus on impactful work, not busy work
+   - Celebrate wins, big and small
+
+Remember: Your best code comes when you're rested and energized.""",
+        "image_url": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+    },
+    {
+        "id": 11,
+        "title": "Developer Productivity Hacks",
+        "subtitle": "Tools and techniques to 10x your coding efficiency",
+        "author": "Arjun Sridharan",
+        "date": "December 28, 2025",
+        "topic": "Productivity",
+        "body": """After years of optimizing my development workflow, here are the productivity techniques that actually work.
+
+**Essential Tools**:
+
+1. **VS Code Extensions**
+   - GitHub Copilot for AI-assisted coding
+   - GitLens for version control insights
+   - Prettier for consistent formatting
+   - Thunder Client for API testing
+
+2. **Terminal Enhancements**
+   - Oh My Zsh or Starship prompt
+   - fzf for fuzzy finding
+   - ripgrep for fast searching
+   - tmux for session management
+
+3. **Automation**
+   - Shell aliases for common commands
+   - Git hooks for pre-commit checks
+   - Task runners (Make, Just, Task)
+   - CI/CD pipelines for everything
+
+**Time Management Techniques**:
+
+- **Time Blocking**: Dedicate 2-4 hour blocks for deep work
+- **Pomodoro**: 25-minute focused sprints
+- **Eat the Frog**: Tackle hardest tasks first
+- **Two-Minute Rule**: Do it now if it takes < 2 min
+
+**Focus Strategies**:
+- Disable all non-essential notifications
+- Use website blockers during focus time
+- Single-task, don't context switch
+- Document decisions to avoid revisiting them
+
+**Pro Tip**: Invest time in learning keyboard shortcuts - they compound over time into massive productivity gains.""",
+        "image_url": "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+    },
+    {
+        "id": 12,
+        "title": "Weekend Adventures: Tech-Free Escapes",
+        "subtitle": "Disconnecting to recharge your creative batteries",
+        "author": "Arjun Sridharan",
+        "date": "December 22, 2025",
+        "topic": "Travel",
+        "body": """Sometimes the best thing you can do for your code is to step away from it completely. Here are perfect weekend getaways for developers.
+
+**Nature Retreats**:
+
+1. **Camping**
+   - Zero cell service = zero distractions
+   - Fresh air and stargazing
+   - Campfire conversations
+
+2. **Hiking**
+   - Physical exercise clears the mind
+   - Problem-solving happens subconsciously
+   - Beautiful scenery inspires creativity
+
+3. **Beach Getaways**
+   - Sound of waves is naturally relaxing
+   - Vitamin D boosts mood
+   - Sand and surf reset perspective
+
+**Activities to Try**:
+- Rock climbing (problem-solving in physical form!)
+- Kayaking or paddleboarding
+- Photography walks
+- Cooking classes in new cities
+- Local food tours
+
+**Digital Detox Tips**:
+- Set an out-of-office message
+- Use a basic phone or leave yours behind
+- Tell teammates you'll be unreachable
+- Resist the urge to "just check" emails
+- Bring a physical book instead of a Kindle
+
+**Benefits You'll Notice**:
+- Renewed enthusiasm for projects
+- Fresh solutions to stuck problems
+- Better sleep quality
+- Improved relationships
+- Creative ideas from new experiences
+
+Your brain needs downtime to consolidate learning and make creative connections. Give it that gift.""",
+        "image_url": "https://images.unsplash.com/photo-1501785888041-af3ef285b470?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
     }
 ]
 

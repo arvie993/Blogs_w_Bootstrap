@@ -7,26 +7,26 @@
                     <div class="col-md-10 col-lg-8 col-xl-7">
                         <div class="site-heading">
                             <h1>Aravind's Tech Blog</h1>
-                            <span class="subheading">Exploring Azure, AI, Python & DevOps</span>
+                            <span class="subheading">Exploring Azure, AI, Python & Life</span>
                         </div>
                     </div>
                 </div>
             </div>
         </header>
         <!-- Main Content-->
-        <div class="container px-4 px-lg-5">
+        <div class="container px-4 px-lg-5" id="posts">
             <div class="row gx-4 gx-lg-5 justify-content-center">
                 <div class="col-md-10 col-lg-8 col-xl-7">
                     
                     <!-- Topic Filter -->
                     <div class="mb-4">
                         <div class="d-flex flex-wrap gap-2 justify-content-center">
-                            <a href="{{ url_for('get_all_posts') }}" 
+                            <a href="{{ url_for('get_all_posts') }}#posts" 
                                class="btn {% if not current_topic or current_topic == 'All' %}btn-primary{% else %}btn-outline-primary{% endif %} btn-sm">
                                 All Topics
                             </a>
                             {% for topic in topics %}
-                            <a href="{{ url_for('get_all_posts', topic=topic) }}" 
+                            <a href="{{ url_for('get_all_posts', topic=topic) }}#posts" 
                                class="btn {% if current_topic == topic %}btn-primary{% else %}btn-outline-primary{% endif %} btn-sm">
                                 {{ topic }}
                             </a>
