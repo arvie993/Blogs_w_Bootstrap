@@ -16,13 +16,13 @@ TOPIC_TAGS = {
 
 # Default images for topics
 TOPIC_IMAGES = {
-    "AI/ML": "https://images.unsplash.com/photo-1677442136019-21780ecad995?ixlib=rb-1.2.1&auto=format&fit=crop&w=1352&q=80",
-    "Azure": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-1.2.1&auto=format&fit=crop&w=1352&q=80",
-    "Python": "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
-    "DevOps": "https://images.unsplash.com/photo-1556075798-4825dfaaf498?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
-    "JavaScript": "https://images.unsplash.com/photo-1579468118864-1b9ea3c0db4a?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
-    "Cloud": "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
-    "default": "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+    "AI/ML": "/static/assets/img/post-bg.jpg",
+    "Azure": "/static/assets/img/post-bg.jpg",
+    "Python": "/static/assets/img/post-bg.jpg",
+    "DevOps": "/static/assets/img/post-bg.jpg",
+    "JavaScript": "/static/assets/img/post-bg.jpg",
+    "Cloud": "/static/assets/img/post-bg.jpg",
+    "default": "/static/assets/img/post-bg.jpg"
 }
 
 def get_topic_from_tags(tags):
